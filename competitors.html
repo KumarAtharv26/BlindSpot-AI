@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Competitor Intelligence - BlindSpot AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" /><script src="https://cdn.jsdelivr.net/npm/chart.js"></script><script src="script.js"></script>
+</head><body class="dashboard-body" onload="loadProfile(); chartDefaults();">
+<div class="layout"><aside class="sidebar"><div class="brand"><div class="brand-mark">◌</div><div><strong>BlindSpot AI</strong><span>Founder workspace</span></div></div><nav class="nav"><a href="home.html">Home</a><a href="marketing.html">Marketing Intelligence</a><a href="sales-management.html">Sales Management</a><a href="competitors.html" class="active">Competitor Intelligence</a><a href="market-intelligence.html">Market Intelligence</a><a href="financial-risk.html">Financial Risk</a><a href="blindspot-reports.html">BlindSpot Reports</a><a href="ai-assistant.html">AI Assistant</a><a href="settings.html">Settings</a></nav></aside>
+<main class="main"><div class="dashboard-topbar"><div><h1 class="page-title">Competitor Intelligence</h1><div class="sub">Pricing, positioning, market share, and competitor movement watchlist.</div></div></div>
+<div class="grid two-eq"><div class="panel"><h3 class="section-title">Competitive position</h3><div class="chart-wrap"><canvas id="comp1" class="chart"></canvas></div></div><div class="panel"><h3 class="section-title">Key moves detected</h3><div class="feature-list"><div class="feature-item"><span>Competitor A launched annual discount pricing</span><span class="chip">Pricing</span></div><div class="feature-item"><span>Competitor B pushed AI dashboard analytics</span><span class="chip">Product</span></div><div class="feature-item"><span>Competitor C targeting SME segment aggressively</span><span class="chip">Segment</span></div></div></div></div>
+<div class="panel" style="margin-top:18px"><h3 class="section-title">Positioning note</h3><p class="info-note">Your strongest white-space opportunity is founder-specific diagnostics with actionable next steps, not generic analytics alone.</p></div>
+</main></div>
+<script>window.addEventListener('load',()=>{new Chart(document.getElementById('comp1'),{type:'doughnut',data:{labels:['Your startup','Competitor A','Competitor B','Competitor C'],datasets:[{data:[25,32,25,18],backgroundColor:['rgba(220,184,95,.82)','rgba(106,217,201,.8)','rgba(42,139,130,.82)','rgba(245,242,234,.72)'],borderWidth:0}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{color:'rgba(245,242,234,0.85)'}}}}});});</script>
+</body></html>

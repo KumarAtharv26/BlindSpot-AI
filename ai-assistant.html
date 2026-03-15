@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Assistant - BlindSpot AI</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="script_AIGS.js"></script>
+  </head>
+
+  <body class="dashboard-body" onload="loadProfile(); setupChat();">
+    <div class="layout">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark">◌</div>
+          <div>
+            <strong>BlindSpot AI</strong>
+            <span>Founder workspace</span>
+          </div>
+        </div>
+
+        <nav class="nav">
+          <a href="home.html">Home</a>
+          <a href="marketing.html">Marketing Intelligence</a>
+          <a href="sales-management.html">Sales Management</a>
+          <a href="competitors.html">Competitor Intelligence</a>
+          <a href="market-intelligence.html">Market Intelligence</a>
+          <a href="financial-risk.html">Financial Risk</a>
+          <a href="blindspot-reports.html">BlindSpot Reports</a>
+          <a href="ai-assistant.html" class="active">AI Assistant</a>
+          <a href="settings.html">Settings</a>
+        </nav>
+      </aside>
+
+      <main class="main">
+        <div class="dashboard-topbar">
+          <div>
+            <h1 class="page-title">AI Assistant</h1>
+            <div class="sub">
+              Ask for startup strategy, competitor insight, growth ideas, and risk
+              interpretation.
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div id="chatbox" class="chatbox">
+            <div class="chat-row">
+              <b>AI:</b> Ask me about revenue leaks, competitor moves, or market
+              opportunities.
+            </div>
+          </div>
+
+          <div class="input-row">
+            <input id="msg" placeholder="Ask AI about your startup..." />
+            <button class="pill pill-accent" id="sendBtn">Send</button>
+          </div>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>
+

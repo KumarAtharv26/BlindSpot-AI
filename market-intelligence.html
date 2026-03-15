@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Market Intelligence - BlindSpot AI</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script_MI.js"></script>
+  </head>
+
+  <body class="dashboard-body" onload="loadProfile(); chartDefaults(); loadMarketIntelligence();">
+    <div class="layout">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark">◌</div>
+          <div>
+            <strong>BlindSpot AI</strong>
+            <span>Founder workspace</span>
+          </div>
+        </div>
+
+        <nav class="nav">
+          <a href="home.html">Home</a>
+          <a href="marketing.html">Marketing Intelligence</a>
+          <a href="sales-management.html">Sales Management</a>
+          <a href="competitors.html">Competitor Intelligence</a>
+          <a href="market-intelligence.html" class="active">Market Intelligence</a>
+          <a href="financial-risk.html">Financial Risk</a>
+          <a href="blindspot-reports.html">BlindSpot Reports</a>
+          <a href="ai-assistant.html">AI Assistant</a>
+          <a href="settings.html">Settings</a>
+        </nav>
+      </aside>
+
+      <main class="main">
+        <div class="dashboard-topbar">
+          <div>
+            <h1 class="page-title">Market Intelligence</h1>
+            <div class="sub">Merged market trends and market analysis in one page.</div>
+          </div>
+          <button id="miRefresh" class="refresh-btn" type="button">Refresh insights</button>
+        </div>
+
+        <div class="grid two-eq">
+          <div class="panel">
+            <h3 class="section-title">Market growth trends</h3>
+            <div class="chart-wrap">
+              <canvas id="mi1" class="chart"></canvas>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h3 class="section-title">Industry sentiment tracker</h3>
+            <div class="metric">
+              <div>
+                <div class="mini">Market Demand — 85%</div>
+                <div class="bar"><span style="width:85%"></span></div>
+              </div>
+              <div>
+                <div class="mini">Investor Activity — 72%</div>
+                <div class="bar"><span style="width:72%"></span></div>
+              </div>
+              <div>
+                <div class="mini">Competition Level — 68%</div>
+                <div class="bar"><span style="width:68%"></span></div>
+              </div>
+              <div>
+                <div class="mini">Innovation Rate — 91%</div>
+                <div class="bar"><span style="width:91%"></span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid three" style="margin-top: 18px">
+          <div class="panel">
+            <h3 class="section-title">Opportunity</h3>
+            <p class="info-note" id="opportunityText">
+              Loading<span class="loading-dots">...</span>
+            </p>
+          </div>
+          <div class="panel">
+            <h3 class="section-title">Expansion</h3>
+            <p class="info-note" id="expansionText">
+              Loading<span class="loading-dots">...</span>
+            </p>
+          </div>
+          <div class="panel">
+            <h3 class="section-title">Emerging trend</h3>
+            <p class="info-note" id="emergingText">
+              Loading<span class="loading-dots">...</span>
+            </p>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <script>
+      window.addEventListener("load", () => {
+        new Chart(document.getElementById("mi1"), {
+          type: "line",
+          data: {
+            labels: ["Jan", "Feb", "Mar", "Apr", "May", "Jun"],
+            datasets: [
+              {
+                label: "Demand movement",
+                data: [18, 24, 27, 35, 41, 49],
+                borderColor: "#6ad9c9",
+                tension: 0.42,
+              },
+              {
+                label: "Competitor activity",
+                data: [12, 14, 18, 20, 24, 31],
+                borderColor: "#dcb85f",
+                tension: 0.42,
+              },
+            ],
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: {
+                labels: {
+                  color: "rgba(245,242,234,0.85)",
+                },
+              },
+            },
+            scales: {
+              x: {
+                ticks: {
+                  color: "rgba(245,242,234,0.75)",
+                },
+              },
+              y: {
+                ticks: {
+                  color: "rgba(245,242,234,0.75)",
+                },
+              },
+            },
+          },
+        });
+      });
+    </script>
+  </body>
+</html>

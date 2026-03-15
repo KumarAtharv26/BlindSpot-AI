@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login / Signup - BlindSpot AI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="script.js"></script>
+  </head>
+  <body class="auth-wrap" onload="setupAuth()">
+    <a class="pill pill-dark auth-back" href="index.html">← Back</a>
+    <div class="card auth-card">
+      <p class="eyebrow">BlindSpot AI access</p>
+      <h1 id="authHeading">Welcome back</h1>
+      <p class="muted" id="authSub">Enter your username and password to continue into the BlindSpot AI workspace.</p>
+      <div class="tabs">
+        <div class="tab active" id="loginTab">Login</div>
+        <div class="tab" id="signupTab">Sign Up</div>
+      </div>
+      <form id="authForm" class="stack">
+        <div>
+          <label class="label">Username</label>
+          <input id="username" placeholder="Enter username" required />
+        </div>
+        <div>
+          <label class="label">Password</label>
+          <input type="password" placeholder="Enter password" required />
+        </div>
+        <div id="confirmWrap" style="display:none">
+          <label class="label">Confirm Password</label>
+          <input type="password" placeholder="Confirm password" />
+        </div>
+        <button class="pill pill-accent" id="authButton" type="submit">Enter Workspace</button>
+      </form>
+    </div>
+  </body>
+</html>

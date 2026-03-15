@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Home - BlindSpot AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="script.js"></script>
+</head>
+<body class="dashboard-body" onload="loadProfile(); chartDefaults();">
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-mark">◌</div><div><strong>BlindSpot AI</strong><span>Founder workspace</span></div></div>
+      <nav class="nav">
+        <a href="home.html" class="active">Home</a>
+        <a href="marketing.html">Marketing Intelligence</a>
+        <a href="sales-management.html">Sales Management</a>
+        <a href="competitors.html">Competitor Intelligence</a>
+        <a href="market-intelligence.html">Market Intelligence</a>
+        <a href="financial-risk.html">Financial Risk</a>
+        <a href="blindspot-reports.html">BlindSpot Reports</a>
+        <a href="ai-assistant.html">AI Assistant</a>
+        <a href="settings.html">Settings</a>
+      </nav>
+    </aside>
+    <main class="main">
+      <div class="dashboard-topbar">
+        <div>
+          <h1 class="page-title">Home</h1>
+          <div class="sub">Welcome back, <span id="userName">Founder</span>. Here’s your startup command center in the same glassmorphism theme.</div>
+        </div>
+        <a class="pill pill-accent" href="business-form.html">Update business data</a>
+      </div>
+
+      <div class="grid kpis">
+        <div class="panel kpi"><div class="label2">Revenue</div><div class="value">$124K</div><div class="delta">↑ 18% this month</div></div>
+        <div class="panel kpi"><div class="label2">Users</div><div class="value">12.8K</div><div class="delta">↑ 11% active growth</div></div>
+        <div class="panel kpi"><div class="label2">Conversion</div><div class="value">24%</div><div class="delta">↑ 5% from last cycle</div></div>
+        <div class="panel kpi"><div class="label2">Risk Score</div><div class="value">32</div><div class="delta warn">Moderate</div></div>
+      </div>
+
+      <div class="grid two" style="margin-top:18px;">
+        <div class="panel"><h3 class="section-title">Featured insights</h3>
+          <div class="feature-list">
+            <div class="feature-item"><span>Sales management pipeline improved <b>(+19%)</b></span><span class="chip">Action</span></div>
+            <div class="feature-item"><span>Competitor pricing gap detected</span><span class="chip">Watch</span></div>
+            <div class="feature-item"><span>Ad channel ROI drift</span><span class="chip">Review</span></div>
+            <div class="feature-item"><span>Investor report ready</span><span class="chip">Export</span></div>
+          </div>
+        </div>
+        <div class="panel"><h3 class="section-title">KPI strength</h3>
+          <div class="metric">
+            <div><div class="mini">Growth — 90%</div><div class="bar"><span style="width:90%"></span></div></div>
+            <div><div class="mini">Retention — 82%</div><div class="bar"><span style="width:82%"></span></div></div>
+            <div><div class="mini">Pipeline — 87%</div><div class="bar"><span style="width:87%"></span></div></div>
+            <div><div class="mini">Positioning — 79%</div><div class="bar"><span style="width:79%"></span></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid two" style="margin-top:18px;">
+        <div class="panel">
+          <h3 class="section-title">Company snapshot</h3>
+          <div class="snapshot">
+            <div><b>Startup name</b><span id="companyName"></span></div>
+            <div><b>Industry</b><span id="companyIndustry"></span></div>
+            <div><b>Product / Service</b><span id="companyProduct"></span></div>
+            <div><b>Target Market</b><span id="companyMarket"></span></div>
+            <div><b>Revenue Model</b><span id="companyRevenue"></span></div>
+            <div><b>Monthly Revenue</b><span id="companyMonthly"></span></div>
+            <div><b>Customer Segment</b><span id="companyCustomer"></span></div>
+            <div><b>Main Competitors</b><span id="companyCompetitors"></span></div>
+            <div><b>Marketing Channels</b><span id="companyChannels"></span></div>
+            <div><b>Growth Challenges</b><span id="companyChallenges"></span></div>
+          </div>
+        </div>
+        <div class="panel">
+          <h3 class="section-title">Quick focus areas</h3>
+          <div class="simple-table">
+            <div class="row"><div>Pricing pressure</div><div class="warn">Medium</div><div>2 rivals discounted</div></div>
+            <div class="row"><div>Lead quality</div><div class="good">Good</div><div>SQL rate stable</div></div>
+            <div class="row"><div>Retention risk</div><div class="bad">Attention</div><div>Churn rising in trial users</div></div>
+          </div>
+          <div class="footer-note">Business profile is now part of the dashboard. No separate section is kept.</div>
+        </div>
+      </div>
+
+      <div class="grid two-eq" style="margin-top:18px;">
+        <div class="panel"><h3 class="section-title">Market growth</h3><div class="chart-wrap"><canvas id="growthChart" class="chart"></canvas></div></div>
+        <div class="panel"><h3 class="section-title">Sales funnel</h3><div class="chart-wrap"><canvas id="funnelChart" class="chart"></canvas></div></div>
+      </div>
+    </main>
+  </div>
+  <script>
+    window.addEventListener('load', () => {
+      new Chart(document.getElementById('growthChart'), {
+        type: 'line',
+        data: { labels: ['Jan','Feb','Mar','Apr','May','Jun'], datasets: [{ label: 'Growth', data: [22,28,31,43,48,56], borderColor: '#6ad9c9', backgroundColor: 'rgba(106,217,201,.12)', fill: true, tension: .42 }] },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { labels: { color: 'rgba(245,242,234,0.85)' } } }, scales: { x: { ticks: { color: 'rgba(245,242,234,0.75)' } }, y: { ticks: { color: 'rgba(245,242,234,0.75)' } } } }
+      });
+      new Chart(document.getElementById('funnelChart'), {
+        type: 'bar',
+        data: { labels: ['Visitors','Leads','Trials','Customers'], datasets: [{ data: [9200,2500,980,320], backgroundColor: ['rgba(220,184,95,.8)','rgba(106,217,201,.75)','rgba(42,139,130,.78)','rgba(245,242,234,.72)'], borderRadius: 12 }] },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { ticks: { color: 'rgba(245,242,234,0.75)' }, grid: { display: false } }, y: { ticks: { color: 'rgba(245,242,234,0.75)' } } } }
+      });
+    });
+  </script>
+</body>
+</html>

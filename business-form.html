@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Business Profile Setup - BlindSpot AI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="script.js"></script>
+  </head>
+  <body class="form-wrap">
+    <a class="pill pill-dark auth-back" href="login.html">← Back</a>
+    <form class="card" style="width:min(980px,100%);padding:34px" onsubmit="saveBusinessProfile(event)">
+      <p class="eyebrow">Business database section</p>
+      <h1>Enter the required data of the business/startup</h1>
+      <p class="muted">This information will be shown inside your dashboard instead of a separate business profile page.</p>
+      <div class="form-grid" style="margin-top:22px">
+        <div><label class="label">Startup / Business Name</label><input id="businessName" placeholder="BlindSpot AI" /></div>
+        <div><label class="label">Industry</label><input id="industry" placeholder="AI / SaaS" /></div>
+        <div class="full"><label class="label">Product / Service Description</label><textarea id="product" placeholder="What does your startup offer?"></textarea></div>
+        <div><label class="label">Target Market</label><input id="targetMarket" placeholder="Startups, SMEs, D2C brands" /></div>
+        <div><label class="label">Revenue Model</label><input id="revenueModel" placeholder="Subscription / Commission / SaaS" /></div>
+        <div><label class="label">Monthly Revenue</label><input id="monthlyRevenue" placeholder="₹4,50,000" /></div>
+        <div><label class="label">Customer Segment</label><input id="customerSegment" placeholder="Seed to Series A founders" /></div>
+        <div><label class="label">Main Competitors</label><input id="competitors" placeholder="Competitor A, Competitor B" /></div>
+        <div><label class="label">Marketing Channels</label><input id="marketingChannels" placeholder="Instagram, LinkedIn, SEO, Communities" /></div>
+        <div><label class="label">Growth Challenges</label><input id="growthChallenges" placeholder="Churn, CAC, visibility, funnel drop" /></div>
+      </div>
+      <div style="margin-top:24px">
+        <button class="pill pill-accent" type="submit">Submit Business Data</button>
+      </div>
+    </form>
+  </body>
+</html>
